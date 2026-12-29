@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   ResuFit &middot; Navigation review
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main class="shell">
+   <header class="topbar">
+    <a class="brand" href="index.html">Resu<span>Fit</span></a>
+    <nav class="toplinks">
+     <a href="../PROJECT_CONTEXT.md">
+      Project context
+     </a>
+     <a href="README.md">
+      Design notes
+     </a>
+    </nav>
+   </header>
+   <div class="flow-head">
+    <span class="tag">
+     Rough navigation &middot; accepted
+    </span>
+    <h1>
+     From career history
+     <br/>
+     to a tailored resume.
+    </h1>
+    <p>
+     Seven separate HTML screens show the accepted rough first-run and returning-user paths. Click any screen to inspect it. The links between screens simulate navigation only; every sample detail is fictional.
+    </p>
+   </div>
+   <div class="flow-grid">
+    <article class="flow-card">
+     <span class="num">
+      01 / FIRST RUN
+     </span>
+     <h2>
+      Upload master resume
+     </h2>
+     <p>
+      Introduce the local career profile and pick a document.
+     </p>
+     <a href="screens/01-onboarding.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      02 / FIRST RUN
+     </span>
+     <h2>
+      Verify career profile
+     </h2>
+     <p>
+      Review extracted categories, correct details, and save verified records.
+     </p>
+     <a href="screens/02-profile-review.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      03 / RETURNING
+     </span>
+     <h2>
+      Home
+     </h2>
+     <p>
+      Start a tailored resume from a saved profile.
+     </p>
+     <a href="screens/03-home.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      04 / CREATE
+     </span>
+     <h2>
+      Add job description
+     </h2>
+     <p>
+      Paste a listing or enter its URL.
+     </p>
+     <a href="screens/04-job-description.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      05 / CREATE
+     </span>
+     <h2>
+      Generate
+     </h2>
+     <p>
+      Show what the app is doing and retain a safe way back.
+     </p>
+     <a href="screens/05-generating.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      06 / CREATE
+     </span>
+     <h2>
+      Review resume
+     </h2>
+     <p>
+      Inspect grounded content, make corrections, and export.
+     </p>
+     <a href="screens/06-resume-review.html">
+      Open screen &rarr;
+     </a>
+    </article>
+    <article class="flow-card">
+     <span class="num">
+      07 / SECONDARY
+     </span>
+     <h2>
+      History
+     </h2>
+     <p>
+      Reopen locally saved resumes with their job descriptions.
+     </p>
+     <a href="screens/07-history.html">
+      Open screen &rarr;
+     </a>
+    </article>
+   </div>
+   <section class="flow-section">
+    <h2>
+     First launch
+    </h2>
+    <div class="flow-steps">
+     <a href="screens/01-onboarding.html">
+      Upload
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/02-profile-review.html">
+      Verify profile
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/03-home.html">
+      Home
+     </a>
+    </div>
+    <p>
+     If there is no verified profile, resume creation is unavailable. A cancelled upload returns to Upload; a failed extraction returns to Upload with an explanation and a retry path.
+    </p>
+   </section>
+   <section class="flow-section">
+    <h2>
+     Returning session
+    </h2>
+    <div class="flow-steps">
+     <a href="screens/03-home.html">
+      Home
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/04-job-description.html">
+      Job description
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/05-generating.html">
+      Generating
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/06-resume-review.html">
+      Review / export
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/03-home.html">
+      Home
+     </a>
+    </div>
+    <p>
+     A missing or invalid job description stays on entry. An unavailable AI provider or interrupted generation returns to entry with the job description preserved. A failed export stays on review so edits are retained.
+    </p>
+   </section>
+   <section class="flow-section">
+    <h2>
+     Optional saved-work route
+    </h2>
+    <div class="flow-steps">
+     <a href="screens/03-home.html">
+      Home
+     </a>
+     <b>
+      &harr;
+     </b>
+     <a href="screens/07-history.html">
+      History
+     </a>
+     <b>
+      &rarr;
+     </b>
+     <a href="screens/06-resume-review.html">
+      Reopen resume
+     </a>
+    </div>
+    <p>
+     History is shown to evaluate the navigation shape; it is still a secondary feature.
+    </p>
+   </section>
+   <section class="flow-section">
+    <h2>
+     Working navigation choices
+    </h2>
+    <div class="decision">
+     <div>
+      <strong>
+       Profile review
+      </strong>
+      <p>
+       One grouped review page, with category details available for correction.
+      </p>
+     </div>
+     <div>
+      <strong>
+       JD requirements
+      </strong>
+      <p>
+       No separate requirement confirmation page in the initial flow.
+      </p>
+     </div>
+     <div>
+      <strong>
+       Saving
+      </strong>
+      <p>
+       Explicit save after review; automatic drafts are not assumed.
+      </p>
+     </div>
+     <div>
+      <strong>
+       History
+      </strong>
+      <p>
+       Defer History until the core flow works.
+      </p>
+     </div>
+    </div>
+   </section>
+   <p class="fineprint">
+    Rough route and screen study. Visual style, wording, and interaction details are open to change.
+   </p>
+  </main>
+ </body>
+</html>

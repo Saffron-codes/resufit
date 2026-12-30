@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -62,4 +63,7 @@ def evaluate(data: dict) -> dict:
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(json.loads((HERE / "cases.json").read_text())), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fixture", choices=("cases.json", "evaluation.json"), default="cases.json")
+    fixture = HERE / parser.parse_args().fixture
+    print(json.dumps(evaluate(json.loads(fixture.read_text())), indent=2))

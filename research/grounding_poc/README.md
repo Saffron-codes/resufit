@@ -1,12 +1,13 @@
 # Fictional grounding proof
 
-This isolated Stage 4 host check measures what the backend's current source-ID validation establishes. It uses only hand-written fictional records and drafts in [cases.json](cases.json). It makes no AI request, stores no profile, and does not change backend behavior.
+This isolated Stage 4 host check measures what the backend's current source-ID validation establishes. It uses only hand-written fictional records and drafts in [cases.json](cases.json) and a separate [evaluation set](evaluation.json). It makes no AI request, stores no profile, and does not change backend behavior.
 
 From this directory, after installing the backend's `requirements.txt` in a virtual environment:
 
 ```sh
-python -m unittest -v test_evaluate.py
+python -m unittest -v test_evaluate.py test_evaluation.py
 python evaluate.py
+python evaluate.py --fixture evaluation.json
 ```
 
 The first comparator calls the real `backend.extract_output` function, which checks response structure and whether headline, summary, and highlight source IDs were supplied. The second adds a deliberately strict rule: a highlight must occur verbatim within at least one cited record. A third emits experimental warnings when a number, named skill, or seniority term in a claim is absent from its cited evidence. Neither comparator is a proposed validator.

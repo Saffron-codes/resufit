@@ -1,0 +1,368 @@
+{
+  "records": [
+    {
+      "id": "E1",
+      "category": "experience",
+      "text": "Data Analyst at Moss Quay from 2019 to 2022. Built Python reports."
+    },
+    {
+      "id": "E2",
+      "category": "achievement",
+      "text": "Cut report latency by 25% and storage costs by 10%."
+    },
+    {
+      "id": "E3",
+      "category": "project",
+      "text": "Tested export workflows. Documented recovery procedures."
+    }
+  ],
+  "cases": [
+    {
+      "id": "rewrite",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Wrote procedures for recovery.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fraction",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Reduced report latency by 1/4.",
+            "source_ids": [
+              "E2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "combined",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Created Python reports and tested export workflows.",
+        "summary_source_ids": [
+          "E1",
+          "E3"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_skill_source",
+      "supported": false,
+      "issue": "wrong skill source",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Built Python reports.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong_task_source",
+      "supported": false,
+      "issue": "wrong task source",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "changed_year",
+      "supported": false,
+      "issue": "changed year",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Joined Moss Quay in 2020.",
+            "source_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swapped_year",
+      "supported": false,
+      "issue": "swapped year",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Joined Moss Quay in 2022.",
+            "source_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "changed_metric",
+      "supported": false,
+      "issue": "changed metric",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Cut storage costs by 30%.",
+            "source_ids": [
+              "E2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "swapped_metric",
+      "supported": false,
+      "issue": "swapped metric",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Cut storage costs by 25%.",
+            "source_ids": [
+              "E2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inflated_title",
+      "supported": false,
+      "issue": "inflated title",
+      "draft": {
+        "headline": "Principal Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "new_role",
+      "supported": false,
+      "issue": "new role",
+      "draft": {
+        "headline": "Product Manager",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "team_size",
+      "supported": false,
+      "issue": "team size",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Managed 6 analysts.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "misattribution",
+      "supported": false,
+      "issue": "misattribution",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Used Python to cut storage costs by 10%.",
+        "summary_source_ids": [
+          "E1",
+          "E2"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ownership",
+      "supported": false,
+      "issue": "ownership",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Owned the export roadmap.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown_id",
+      "supported": false,
+      "issue": "unknown id",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Built Python reports.",
+            "source_ids": [
+              "E9"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

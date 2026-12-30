@@ -30,6 +30,12 @@ adb logcat -d -s ResuFitIngestion:I '*:S'
 
 The screen and `ResuFitIngestion` log tag show per-file results. Timings include file loading; the heap delta is a rough before/after observation, not peak memory. See [RESULTS.md](RESULTS.md) for the measured runs.
 
+## Bundled OCR check for the fictional scan
+
+The same isolated app renders `image_only.pdf` at 1224 × 1584 pixels with Android `PdfRenderer`, then runs the [bundled ML Kit Latin text recognizer](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) on the bitmap. The bundled `com.google.mlkit:text-recognition:16.0.1` model is present at install time; the app removes network permissions merged by its dependencies. The OCR result is shown on screen, while logcat records only phrase counts, timings, bitmap dimensions, and a rough heap delta. The four expected phrases are fixed in the fictional fixture manifest. No OCR text or PDF contents are logged.
+
+This is a separate experiment for image-only PDFs, not a parser selection. Google's guide says a bundled model increases app size but avoids first-use model download; the Play services option is smaller but needs a dynamic model download. This proof tests the former so that an offline scan can be measured without setup uncertainty. It does not test other scripts, noisy scans, or on-device extraction from arbitrary picker URIs.
+
 Tap **Choose PDF** to select a PDF through Android's document picker. The app reads the returned content URI directly, shows page and character counts for PDFBox and (on API 35+) the framework, and displays up to 12,000 extracted characters from PDFBox so reading order can be checked. It does not save the selected file, retain a URI grant, or log its extracted text. Use fictional documents for reproducible research; if trying a personal resume, keep its screen contents private.
 
 To put a fictional fixture in the emulator's Downloads folder for the picker test:
@@ -44,7 +50,7 @@ Run the app, tap **Choose PDF**, and select that file from Downloads. The asset 
 
 - Repeat on physical devices and with a larger corpus. This proof ran API 24, 33, and 35 emulators, but does not establish production performance.
 - Expand the corpus with more fictional layouts, Unicode, encrypted, malformed, large, and password-protected PDFs.
-- Evaluate on-device OCR separately for image-only files. Text extraction alone returned no text.
+- Broaden the new bundled OCR check beyond one clean fictional Latin scan, including noisy images, other scripts, and page-count or memory limits. Text extraction alone returned no text.
 - Decide whether to support DOCX after its own ingestion proof; this experiment covers PDF only.
 - Test document-provider variations and whether persistent URI grants are needed in a later integration proof. This proof reads a selected PDF only for the current activity run.
 

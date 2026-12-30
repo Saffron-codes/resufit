@@ -36,6 +36,28 @@ class RetrievalProofTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_vectors(path, self.corpus)
 
+    def test_heldout_corpus_is_separate_and_labels_are_valid(self):
+        heldout = load_corpus(Path(__file__).with_name("heldout_corpus.json"))
+        self.assertFalse({r["id"] for r in self.corpus["records"]} &
+                         {r["id"] for r in heldout["records"]})
+        self.assertFalse({j["id"] for j in self.corpus["jobs"]} &
+                         {j["id"] for j in heldout["jobs"]})
+        self.assertEqual(len(heldout["records"]), 24)
+        self.assertEqual(len(heldout["jobs"]), 10)
+        self.assertEqual(sum(len(job["relevant_ids"]) for job in heldout["jobs"]), 13)
+
+    def test_heldout_exposes_unsupported_and_paraphrase_limits(self):
+        heldout = load_corpus(Path(__file__).with_name("heldout_corpus.json"))
+        result = evaluate(heldout, budget_chars=650, top_k=3)
+        lexical = next(row for row in result["methods"] if row["method"] == "lexical")
+        self.assertEqual(result["unsupported_required_skills"]["K08"],
+                         ["Rust", "Embedded Linux", "Kernel Modules"])
+        self.assertEqual(lexical["selected"]["K09"], [])
+        self.assertIn("H13", lexical["selected"]["K08"])  # Generic embedded wording is a false match.
+        self.assertEqual(lexical["selected"]["K05"][0], "H13")  # Exact C outranks C++ firmware.
+        self.assertNotIn("H21", lexical["selected"]["K02"])
+        self.assertNotIn("H22", lexical["selected"]["K01"])
+
 
 if __name__ == "__main__":
     unittest.main()

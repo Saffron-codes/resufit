@@ -128,7 +128,11 @@ def generate() -> Path:
             "expected_phrases": ["EXPERIENCE", "Mobile Engineer", "Northstar Labs", "SKILLS", "Kotlin", "Jetpack Compose"],
             "logical_order": ["EXPERIENCE", "Mobile Engineer", "Northstar Labs", "SKILLS", "Kotlin", "Jetpack Compose"],
         },
-        "image_only.pdf": {"kind": "scanned image", "pages": 1, "expected_phrases": []},
+        "image_only.pdf": {
+            "kind": "scanned image",
+            "pages": 1,
+            "expected_phrases": ["Avery Morgan", "Android Engineer", "Kotlin", "Jetpack Compose"],
+        },
         "invalid.pdf": {"kind": "invalid", "pages": 0, "expected_phrases": []},
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

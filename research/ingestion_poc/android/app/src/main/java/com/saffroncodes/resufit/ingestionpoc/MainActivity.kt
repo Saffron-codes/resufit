@@ -2,6 +2,8 @@ package com.saffroncodes.resufit.ingestionpoc
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.Build
@@ -13,6 +15,10 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.text.PDFTextStripper
@@ -34,6 +40,11 @@ class MainActivity : Activity() {
             textSize = 14f
             setPadding(24, 24, 24, 24)
         }
+        val ocrOutput = TextView(this).apply {
+            text = "Running bundled OCR on the fictional image-only PDF…"
+            textSize = 14f
+            setPadding(24, 24, 24, 24)
+        }
         setContentView(ScrollView(this).apply {
             setOnApplyWindowInsetsListener { view, insets ->
                 @Suppress("DEPRECATION")
@@ -48,6 +59,7 @@ class MainActivity : Activity() {
                     setOnClickListener { choosePdf() }
                 })
                 addView(selectedOutput)
+                addView(ocrOutput)
                 addView(output)
             })
         })
@@ -76,6 +88,7 @@ class MainActivity : Activity() {
             report.lineSequence().forEach { line -> Log.i("ResuFitIngestion", line) }
             runOnUiThread { output.text = report }
         }.start()
+        runFictionalOcr(ocrOutput)
     }
 
     private fun choosePdf() {
@@ -189,6 +202,63 @@ class MainActivity : Activity() {
     }
 
     private fun usedHeap(): Long = Runtime.getRuntime().run { totalMemory() - freeMemory() }
+
+    private fun runFictionalOcr(output: TextView) {
+        Thread {
+            val started = SystemClock.elapsedRealtimeNanos()
+            val before = usedHeap()
+            val file = File(cacheDir, "image_only_ocr.pdf")
+            var bitmap: Bitmap? = null
+            var recognizer: TextRecognizer? = null
+            try {
+                assets.open("image_only.pdf").use { input -> file.outputStream().use(input::copyTo) }
+                bitmap = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+                    PdfRenderer(descriptor).use { renderer ->
+                        renderer.openPage(0).use { page ->
+                            Bitmap.createBitmap(page.width * 2, page.height * 2, Bitmap.Config.ARGB_8888).also { image ->
+                                image.eraseColor(Color.WHITE)
+                                page.render(image, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                            }
+                        }
+                    }
+                }
+                val rendered = checkNotNull(bitmap)
+                val renderMs = (SystemClock.elapsedRealtimeNanos() - started) / 1_000_000
+                val created = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+                recognizer = created
+                val ocrStarted = SystemClock.elapsedRealtimeNanos()
+                created.process(InputImage.fromBitmap(rendered, 0))
+                    .addOnSuccessListener { result ->
+                        val ocrMs = (SystemClock.elapsedRealtimeNanos() - ocrStarted) / 1_000_000
+                        val expected = listOf("Avery Morgan", "Android Engineer", "Kotlin", "Jetpack Compose")
+                        val found = expected.count { result.text.contains(it, ignoreCase = true) }
+                        val report = "Bundled OCR: phrases=$found/${expected.size}, chars=${result.text.trim().length}, " +
+                            "renderMs=$renderMs, ocrMs=$ocrMs, totalMs=${(SystemClock.elapsedRealtimeNanos() - started) / 1_000_000}, " +
+                            "heapDeltaKb=${(usedHeap() - before) / 1024}, bitmap=${rendered.width}x${rendered.height}\n" +
+                            "Fictional recognized text:\n${result.text.take(1_000)}"
+                        output.text = report
+                        Log.i("ResuFitIngestion", report.lineSequence().first())
+                    }
+                    .addOnFailureListener { error ->
+                        val report = "Bundled OCR: ${error.javaClass.simpleName}"
+                        output.text = report
+                        Log.i("ResuFitIngestion", report)
+                    }
+                    .addOnCompleteListener {
+                        created.close()
+                        rendered.recycle()
+                    }
+            } catch (error: Exception) {
+                recognizer?.close()
+                bitmap?.recycle()
+                val report = "Bundled OCR: ${error.javaClass.simpleName}"
+                Log.i("ResuFitIngestion", report)
+                runOnUiThread { output.text = report }
+            } finally {
+                file.delete()
+            }
+        }.start()
+    }
 
     private fun phraseCheck(name: String, text: String): String {
         val expected = phrases(name)

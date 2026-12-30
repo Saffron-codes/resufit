@@ -1,10 +1,20 @@
 # ResuFit backend
 
-Stateless AI drafting service for the `android/` project in the same Git repository. No profile, job description, or resume is stored here. The app sends a job description and selected **verified** career records for one drafting request. The response includes source record IDs for each highlight; a person must still review every claim.
+Stateless AI drafting service for the `android/` project in the same Git repository. No profile, job description, or resume is stored here. The app sends a job description and selected **verified** career records for one drafting request. The response includes source record IDs for the headline, summary, and each highlight; a person must still review every claim.
 
 ## Local run
 
-Requires Python 3.11+; no third-party Python packages. Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the local process environment (never in this repository), then run `python3 backend.py`. Default address is `127.0.0.1:8765`. `GET /health` works without a key; `POST /v1/resumes/draft` requires one. Run offline checks with `python3 -m unittest -v`.
+Requires Python 3.11+. A temporary virtual environment keeps backend dependencies outside the Android project:
+
+```sh
+python3 -m venv /tmp/resufit-backend-venv
+/tmp/resufit-backend-venv/bin/python -m pip install -r requirements.txt
+source /tmp/resufit-backend-venv/bin/activate
+```
+
+Set `OPENAI_API_KEY` and `OPENAI_MODEL` in the local process environment (never in this repository), then run `python backend.py`. The FastAPI app is served by Uvicorn at `127.0.0.1:8765` by default. `GET /health` works without a key; `POST /v1/resumes/draft` requires one. Run offline checks with `python -m unittest -v`.
+
+For the Android research proof, run `python3 fictional_server.py` from this directory instead. It serves a fixed fictional result without a provider key or network call. Run `python3 fictional_server.py --malformed-http` to exercise Android's malformed-response error state. Both modes use FastAPI and bind only to localhost for development checks.
 
 Example request using **fictional** data:
 
@@ -14,7 +24,7 @@ curl -X POST http://127.0.0.1:8765/v1/resumes/draft \
   -d '{"job_description":"Seeking an Android developer with Kotlin and accessibility experience.","records":[{"id":"R1","category":"experience","text":"Built accessible Android screens with Kotlin at Example Studio."}]}'
 ```
 
-JSON response: `headline`, `summary`, and `highlights` (each has `text` and `source_ids`). Provider errors are sanitized and do not echo resume content or the key. The provider request uses `store: false`.
+JSON response: `headline`, `headline_source_ids`, `summary`, `summary_source_ids`, and `highlights` (each has `text` and `source_ids`). All cited IDs must refer to submitted records, but this does not prove the cited text supports the claim. Provider errors are sanitized and do not echo resume content or the key. The provider request uses `store: false`.
 
 ## Development boundary
 

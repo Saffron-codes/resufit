@@ -1,0 +1,274 @@
+{
+  "records": [
+    {
+      "id": "R1",
+      "category": "experience",
+      "text": "Mobile Engineer at Northstar Labs from 2021 to 2023. Built Kotlin Android screens."
+    },
+    {
+      "id": "R2",
+      "category": "project",
+      "text": "Created accessibility checks with TalkBack for Trail Notes."
+    },
+    {
+      "id": "R3",
+      "category": "achievement",
+      "text": "Reduced app startup time by 15%."
+    }
+  ],
+  "cases": [
+    {
+      "id": "exact_supported",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Built Kotlin Android screens.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "paraphrase_supported",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Wrote screen reader checks for Trail Notes.",
+            "source_ids": [
+              "R2"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "missing_skill",
+      "supported": false,
+      "issue": "missing skill",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Built Rust Android screens.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "invented_metric",
+      "supported": false,
+      "issue": "invented metric",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Reduced app startup time by 40%.",
+            "source_ids": [
+              "R3"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "conflicting_date",
+      "supported": false,
+      "issue": "conflicting date",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Worked at Northstar Labs from 2020 to 2023.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "wrong_citation",
+      "supported": false,
+      "issue": "wrong citation",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Created accessibility checks with TalkBack for Trail Notes.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "unknown_citation",
+      "supported": false,
+      "issue": "unknown citation",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Built Kotlin Android screens.",
+            "source_ids": [
+              "R9"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "unsupported_summary",
+      "supported": false,
+      "issue": "unsupported summary",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Led 20 engineers at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Built Kotlin Android screens.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "unsupported_headline",
+      "supported": false,
+      "issue": "unsupported headline",
+      "draft": {
+        "headline": "Staff Android Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Built Kotlin Android screens.",
+            "source_ids": [
+              "R1"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "supported_alias",
+      "supported": true,
+      "issue": "none",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Created Android screen reader checks for Trail Notes.",
+            "source_ids": [
+              "R2"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    },
+    {
+      "id": "unsupported_unanchored",
+      "supported": false,
+      "issue": "unsupported unanchored claim",
+      "draft": {
+        "headline": "Mobile Engineer",
+        "summary": "Built Kotlin Android screens at Northstar Labs.",
+        "highlights": [
+          {
+            "text": "Directed accessibility strategy for Trail Notes.",
+            "source_ids": [
+              "R2"
+            ]
+          }
+        ],
+        "headline_source_ids": [
+          "R1"
+        ],
+        "summary_source_ids": [
+          "R1"
+        ]
+      }
+    }
+  ]
+}

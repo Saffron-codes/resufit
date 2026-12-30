@@ -155,13 +155,15 @@ def evaluate(corpus: dict, budget_chars: int, top_k: int, vectors: dict | None =
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--corpus", type=Path, default=HERE / "corpus.json",
+                        help="Fictional corpus JSON (default: original sanity corpus)")
     parser.add_argument("--vectors", type=Path, help="JSON exported by the isolated Android embedding proof")
     parser.add_argument("--budget-chars", type=int, default=650)
     parser.add_argument("--top-k", type=int, default=3)
     args = parser.parse_args()
     if args.budget_chars <= 0 or args.top_k <= 0:
         parser.error("budget and top-k must be positive")
-    corpus = load_corpus(HERE / "corpus.json")
+    corpus = load_corpus(args.corpus)
     vectors = load_vectors(args.vectors, corpus) if args.vectors else None
     print(json.dumps(evaluate(corpus, args.budget_chars, args.top_k, vectors), indent=2))
 

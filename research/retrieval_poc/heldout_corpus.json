@@ -1,0 +1,40 @@
+{
+  "records": [
+    {"id": "H01", "type": "project", "text": "Built a Kotlin Android inventory app with Jetpack Compose screens and Room storage that worked without a network connection.", "skills": ["Kotlin", "Android", "Jetpack Compose", "Room"]},
+    {"id": "H02", "type": "experience", "text": "Scheduled mobile data synchronization with WorkManager and retried interrupted uploads.", "skills": ["Android", "WorkManager", "Kotlin"]},
+    {"id": "H03", "type": "achievement", "text": "Improved TalkBack labels, focus order, and large-text layouts in a native Android app.", "skills": ["Android", "TalkBack", "Accessibility"]},
+    {"id": "H04", "type": "project", "text": "Encrypted locally saved account tokens using Android Keystore-backed keys.", "skills": ["Android", "Android Keystore", "Encryption"]},
+    {"id": "H05", "type": "experience", "text": "Added offline map tiles and location markers to an Android field survey app.", "skills": ["Android", "Maps", "Location"]},
+    {"id": "H06", "type": "project", "text": "Delivered event reminders through Firebase push notifications on Android.", "skills": ["Android", "Firebase", "Notifications"]},
+    {"id": "H07", "type": "experience", "text": "Maintained a Java Spring Boot service for library lending records.", "skills": ["Java", "Spring Boot"]},
+    {"id": "H08", "type": "project", "text": "Built a React web interface in JavaScript with semantic controls and keyboard navigation.", "skills": ["React", "JavaScript", "Web Accessibility"]},
+    {"id": "H09", "type": "experience", "text": "Wrote Python ETL jobs that loaded scheduled exports into SQL tables.", "skills": ["Python", "ETL", "SQL"]},
+    {"id": "H10", "type": "project", "text": "Implemented a Python FastAPI endpoint for a fictional catalog service.", "skills": ["Python", "FastAPI"]},
+    {"id": "H11", "type": "achievement", "text": "Defined SQL metrics and built operations dashboards for a small transit team.", "skills": ["SQL", "Dashboards", "Analytics"]},
+    {"id": "H12", "type": "experience", "text": "Tested C++ firmware for a battery-powered sensor board.", "skills": ["C++", "Firmware", "Testing"]},
+    {"id": "H13", "type": "project", "text": "Wrote C drivers for an embedded environmental monitor.", "skills": ["C", "Embedded Systems", "Firmware"]},
+    {"id": "H14", "type": "project", "text": "Created an iOS SwiftUI prototype for organizing museum visits.", "skills": ["iOS", "SwiftUI", "Swift"]},
+    {"id": "H15", "type": "experience", "text": "Shipped a React Native booking screen written in TypeScript.", "skills": ["React Native", "TypeScript"]},
+    {"id": "H16", "type": "experience", "text": "Organized release notes and product feedback for a civic software team.", "skills": ["Documentation", "Product Planning"]},
+    {"id": "H17", "type": "achievement", "text": "Edited a monthly community newsletter and recorded its open rate.", "skills": ["Marketing", "Writing"]},
+    {"id": "H18", "type": "project", "text": "Automated Android screen checks with Espresso and maintained regression scenarios.", "skills": ["Android", "Espresso", "UI Testing"]},
+    {"id": "H19", "type": "experience", "text": "Prepared translated Android strings and checked right-to-left screen layouts.", "skills": ["Android", "Localization", "RTL"]},
+    {"id": "H20", "type": "project", "text": "Provisioned a small Kubernetes test cluster with Terraform configuration.", "skills": ["Kubernetes", "Terraform", "Infrastructure"]},
+    {"id": "H21", "type": "achievement", "text": "Mapped spoken navigation and touch targets for people using assistive controls.", "skills": ["Inclusive Design", "Usability"]},
+    {"id": "H22", "type": "project", "text": "Kept handset field logs editable during service outages and reconciled changes later.", "skills": ["Mobile Development", "Local Storage"]},
+    {"id": "H23", "type": "achievement", "text": "Reduced battery use in a mobile survey app by batching location updates.", "skills": ["Android", "Performance", "Location"]},
+    {"id": "H24", "type": "project", "text": "Added OAuth authorization checks to a server-side account API.", "skills": ["OAuth", "API Security"]}
+  ],
+  "jobs": [
+    {"id": "K01", "query": "Android developer for an offline Kotlin inventory app with Jetpack Compose, Room, and dependable background synchronization.", "required_skills": ["Kotlin", "Jetpack Compose", "Room", "WorkManager"], "relevant_ids": ["H01", "H02", "H22"]},
+    {"id": "K02", "query": "Improve native Android accessibility through TalkBack, large text, focus order, and usable spoken navigation.", "required_skills": ["Android", "TalkBack", "Accessibility"], "relevant_ids": ["H03", "H21"]},
+    {"id": "K03", "query": "Build an accessible React web application with JavaScript, semantic controls, and keyboard navigation.", "required_skills": ["React", "JavaScript", "Web Accessibility"], "relevant_ids": ["H08"]},
+    {"id": "K04", "query": "Python data platform role building FastAPI endpoints and scheduled SQL ETL pipelines.", "required_skills": ["Python", "FastAPI", "SQL", "ETL"], "relevant_ids": ["H09", "H10"]},
+    {"id": "K05", "query": "Embedded systems developer writing C firmware drivers for environmental sensors.", "required_skills": ["C", "Embedded Systems", "Firmware"], "relevant_ids": ["H13"]},
+    {"id": "K06", "query": "Android quality engineer for Espresso UI testing and localized right-to-left screens.", "required_skills": ["Android", "Espresso", "UI Testing", "Localization", "RTL"], "relevant_ids": ["H18", "H19"]},
+    {"id": "K07", "query": "Infrastructure engineer to provision Kubernetes clusters with Terraform.", "required_skills": ["Kubernetes", "Terraform"], "relevant_ids": ["H20"]},
+    {"id": "K08", "query": "Rust developer for embedded Linux device drivers and kernel modules.", "required_skills": ["Rust", "Embedded Linux", "Kernel Modules"], "relevant_ids": []},
+    {"id": "K09", "query": "Graph database engineer using Neo4j and Cypher query tuning.", "required_skills": ["Neo4j", "Cypher"], "relevant_ids": []},
+    {"id": "K10", "query": "iOS developer building SwiftUI interfaces in Swift.", "required_skills": ["iOS", "SwiftUI", "Swift"], "relevant_ids": ["H14"]}
+  ]
+}

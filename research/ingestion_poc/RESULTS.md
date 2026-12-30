@@ -4,7 +4,7 @@
 
 ## Host fixture check
 
-Poppler `pdftotext -raw` and `-layout` both found all four expected phrases in the two-page PDF and all six in the two-column PDF. Neither preserved the intended left-column-then-right-column order in the two-column case. The image-only PDF produced zero characters; the invalid file failed to parse. This confirmed that the generated fixtures exercise the intended cases before the Android runs.
+Poppler `pdftotext -raw` and `-layout` both found all four expected phrases in the two-page PDF and all six in the two-column PDF. Neither preserved the intended left-column-then-right-column order in the two-column case. The image-only PDF produced zero characters and **0/4** of its expected phrases; the invalid file failed to parse. This confirmed that the generated fixtures exercise the intended cases before the Android runs.
 
 ## Android results
 
@@ -32,3 +32,9 @@ On the API 35 Pixel 9 emulator, the standalone app selected the fictional `one_c
 ## Interpretation and next checks
 
 PdfBox-Android is a viable **candidate** for embedded-text extraction across the tested API 24, 33, 35, and 37 runs. The framework path helps on API 35+ but cannot be the only path with `minSdk 24`. Scanned resumes need OCR or a clear manual-entry route. Two-column resumes need layout-aware reconstruction or visible human correction even when every word is present. No parser or input-format policy is selected yet.
+
+## Bundled OCR follow-up
+
+The isolated app rendered the clean fictional `image_only.pdf` page with `PdfRenderer` and passed the 1224 × 1584 bitmap to [ML Kit's bundled Latin text recognizer](https://developers.google.com/ml-kit/vision/text-recognition/v2/android). On two Pixel 7 API 33 emulator runs, it recovered **4/4** expected phrases and 61 characters each time. The final run used the APK without network permissions: rendering took 494 ms, recognition 673 ms, and the measured total was 1,211 ms. The observed Java heap before/after delta was about 18,090 KiB, not peak memory. The prior embedded-text path found zero characters on the same fixture, while host `pdftotext` found 0/4 expected phrases.
+
+The universal debug APK with bundled OCR was 55,582,360 bytes (53.0 MiB); building the same isolated project before adding OCR gave 9,980,581 bytes (9.5 MiB). This 43.5 MiB difference includes the recognizer dependency and its packaged native ABIs and is not an incremental size estimate for a production ABI split. The final merged manifest has neither internet nor network-state permission. [Google's model options](https://developers.google.com/ml-kit/vision/text-recognition/v2/android) describe the bundled model's size cost and immediate availability versus the smaller Play services model's dynamic download. This single clean English-language fixture establishes a working offline candidate, not accuracy, memory safety, or a production OCR choice. The invalid PDF is checked by the existing extraction paths and was not rendered for OCR; timeout and out-of-memory behavior are also unmeasured. Test noisy and multi-page scans, other scripts, and physical devices before selecting an OCR path; human verification remains required.

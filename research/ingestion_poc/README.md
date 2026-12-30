@@ -1,6 +1,6 @@
 # Master resume ingestion proof of concept
 
-This stage 4 experiment uses **fictional PDFs only**. It is separate from the ResuFit app and does not choose a production parser. It checks embedded-text extraction, page coverage, invalid files, and reading order. The uploaded master resume remains a different input from the generated LaTeX output.
+This stage 4 experiment uses **fictional PDFs only**. It is separate from the ResuFit app and does not choose a production parser. It checks embedded-text extraction, page coverage, invalid files, and reading order. The uploaded master resume remains a different input from the generated draft.
 
 ## Reproduce the fixtures and host baseline
 
@@ -22,7 +22,7 @@ After generating fixtures, build the standalone project with the repository's Gr
 
 ```sh
 cd android
-../../../gradlew :app:assembleDebug
+../../../android/gradlew :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.saffroncodes.resufit.ingestionpoc/.MainActivity
 adb logcat -d -s ResuFitIngestion:I '*:S'

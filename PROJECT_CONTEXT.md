@@ -42,11 +42,11 @@ Represent career information as meaningful structured records, not only arbitrar
 
 Start from the existing Android project. Kotlin, Jetpack Compose, Material 3, Navigation, Coroutines and Flow, ViewModel, Room, DataStore, Hilt, WorkManager, Retrofit and OkHttp, Android Keystore-backed credential protection, Storage Access Framework, local embeddings and retrieval, and native PDF generation are candidates, not finalized selections. Evaluate libraries and approaches during technical research and proofs of concept; add no unnecessary dependencies or architectural complexity.
 
-The current AI proof-of-concept preference is an optional, user-supplied OpenAI API key. No Google sign-in is needed for the local career profile; onboarding begins with resume upload. Official Sign in with ChatGPT (SIWC) is a secondary option, subject to validation of its availability, eligibility, Android compatibility, and requirements. Do not use unofficial authentication endpoints, reverse-engineered ChatGPT APIs, or browser session tokens. Keep the AI provider replaceable. A direct API key inside a distributed mobile app raises a security concern and is not approved as a production credential design; research this explicitly before implementation. Local inference remains another option to evaluate.
+The host-side API proof used an optional, user-supplied OpenAI API key. The selected hybrid direction keeps the provider key in the small backend, never in the Android app. No Google sign-in is needed for the local career profile; onboarding begins with resume upload. Official Sign in with ChatGPT (SIWC) is a secondary research option, subject to validation of its availability, eligibility, Android compatibility, and requirements. Do not use unofficial authentication endpoints, reverse-engineered ChatGPT APIs, or browser session tokens. Keep the AI provider replaceable. Public backend client authentication remains unresolved. Local inference remains another option to evaluate.
 
-Use LaTeX source as the preferred basis for generated resume revisions and PDF output: update the `.tex` source and recompile it. The uploaded master resume is a separate input and still needs extraction and verification. On-device LaTeX compiler feasibility, package size, device compatibility, and safe template handling remain research questions.
+LaTeX work has been discontinued. Generate a reviewable structured resume draft and render the reviewed content to PDF in the native Android app. The uploaded master resume is a separate input and still needs extraction and verification.
 
-Use native Android only, a local-first architecture, and no remote database. Add no dedicated backend unless a technical need is justified. Local-first does not require every AI operation to work offline. Do not add monetization, customer analytics, commercial product features, hardcoded keys or credentials, or personal resume data to version control. Use fictional career data in tests and public demonstrations. If cloud inference is used, transmit only what the requested operation needs. Apache 2.0 is the proposed license, not yet a finalized repository change.
+Use native Android, a local-first architecture, and no remote database. A small stateless backend in this Git repository is now approved for cloud AI requests and provider-key protection; it must not become a remote career-profile store. Local-first does not require every AI operation to work offline. Do not add monetization, customer analytics, commercial product features, hardcoded keys or credentials, or personal resume data to version control. Use fictional career data in tests and public demonstrations. If cloud inference is used, transmit only what the requested operation needs. Apache 2.0 is the proposed license, not yet a finalized repository change.
 
 ## Engineering principles
 
@@ -57,7 +57,7 @@ Keep concerns separated, state flow unidirectional and lifecycle aware, business
 1. Rough screen planning — completed.
 2. Navigation and application flows — rough HTML flow approved.
 3. Functional requirements — baseline accepted; unresolved behavior choices are tracked in the requirements draft.
-4. Technical research and proofs of concept — in progress.
+4. Technical research and proofs of concept — in progress; hybrid direction approved, LaTeX work stopped.
 5. Technology selection.
 6. Data modeling.
 7. System architecture.

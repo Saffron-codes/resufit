@@ -1,0 +1,25 @@
+{
+  "records": [
+    {"id": "R01", "type": "project", "text": "Built an offline Android trail journal with Kotlin, Jetpack Compose, and Room persistence.", "skills": ["Kotlin", "Jetpack Compose", "Room"]},
+    {"id": "R02", "type": "achievement", "text": "Improved a native Android app for TalkBack, larger text, and keyboard navigation.", "skills": ["Android", "TalkBack", "Accessibility"]},
+    {"id": "R03", "type": "experience", "text": "Implemented reliable background sync for a mobile app with WorkManager and local retry rules.", "skills": ["Android", "WorkManager", "Kotlin"]},
+    {"id": "R04", "type": "project", "text": "Developed a Python FastAPI service with PostgreSQL endpoints and integration checks.", "skills": ["Python", "FastAPI", "PostgreSQL"]},
+    {"id": "R05", "type": "experience", "text": "Built scheduled data ingestion jobs and SQL transformations for an analytics warehouse.", "skills": ["Python", "SQL", "ETL"]},
+    {"id": "R06", "type": "project", "text": "Created interactive analytics dashboards and clear metric definitions for operations teams.", "skills": ["SQL", "Dashboards", "Analytics"]},
+    {"id": "R07", "type": "experience", "text": "Built accessible React interfaces with semantic HTML and JavaScript keyboard controls.", "skills": ["React", "JavaScript", "Accessibility"]},
+    {"id": "R08", "type": "project", "text": "Added Firebase push notifications to a mobile event application.", "skills": ["Android", "Firebase"]},
+    {"id": "R09", "type": "achievement", "text": "Protected locally stored Android account data with Android Keystore-backed encryption.", "skills": ["Android Keystore", "Encryption", "Android"]},
+    {"id": "R10", "type": "experience", "text": "Organized product feedback, release notes, and feature prioritization for a small team.", "skills": ["Product Planning", "Documentation"]},
+    {"id": "R11", "type": "project", "text": "Built a Kotlin Ktor server for internal inventory requests; no Android client was involved.", "skills": ["Kotlin", "Ktor"]},
+    {"id": "R12", "type": "experience", "text": "Composed a monthly marketing newsletter and tracked its open rate.", "skills": ["Marketing", "Writing"]},
+    {"id": "R13", "type": "project", "text": "Made a smartphone field journal usable during connectivity loss by keeping entries on the handset.", "skills": ["Mobile Development", "Local Storage"]},
+    {"id": "R14", "type": "achievement", "text": "Audited spoken navigation and focus order for visually impaired users.", "skills": ["Inclusive Design", "Usability"]}
+  ],
+  "jobs": [
+    {"id": "J01", "query": "Android engineer for an offline first mobile app using Kotlin, Jetpack Compose, Room, and reliable background jobs. Protect sensitive data on device.", "required_skills": ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "Android Keystore"], "relevant_ids": ["R01", "R03", "R09", "R13"]},
+    {"id": "J02", "query": "Native Android accessibility role: improve screen reader support, TalkBack, larger text, and keyboard navigation in a mobile app.", "required_skills": ["Android", "TalkBack", "Accessibility"], "relevant_ids": ["R02", "R14"]},
+    {"id": "J03", "query": "Python data platform engineer to build FastAPI endpoints and scheduled SQL ingestion pipelines.", "required_skills": ["Python", "FastAPI", "SQL", "ETL"], "relevant_ids": ["R04", "R05"]},
+    {"id": "J04", "query": "Accessible React analytics dashboard developer with JavaScript, semantic HTML, and clear metrics.", "required_skills": ["React", "JavaScript", "Accessibility", "Dashboards"], "relevant_ids": ["R06", "R07"]},
+    {"id": "J05", "query": "Kubernetes cluster administrator with Terraform infrastructure automation.", "required_skills": ["Kubernetes", "Terraform"], "relevant_ids": []}
+  ]
+}

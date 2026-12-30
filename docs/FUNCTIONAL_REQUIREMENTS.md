@@ -35,13 +35,13 @@ The first functional slice covers onboarding from a master resume, verification 
 | FR-12 | Show the generated resume for human review and correction. | The person can inspect the complete draft and change its wording before finalizing it. Edits remain subject to factual grounding. |
 | FR-13 | Save a finalized resume locally with the job description used to produce it. | An explicit save action stores the final resume and its associated description on the device. No automatic draft retention is assumed for this first slice. |
 | FR-14 | Export the reviewed resume as a PDF. | The exported PDF contains the reviewed content. An export failure leaves the reviewed content available for retry. |
-| FR-16 | Retain a revisable source for the generated PDF. | Updating the resume's source and rendering again produces a new PDF without treating the previous PDF as the editable source. LaTeX `.tex` is the preferred format, subject to a viable native Android compilation proof. |
+| FR-16 | Retain a revisable source for the generated PDF. | Updating the reviewed structured draft and rendering again produces a new PDF without treating the previous PDF as the editable source. |
 
 ## Product constraints that apply to every requirement
 
-- Career data and saved resumes are local-first; no remote database is part of the plan.
+- Career data and saved resumes are local-first; no remote database is part of the plan. A stateless backend may handle cloud AI requests.
 - Do not transmit more personal data to any cloud AI operation than that operation needs. Clearly handle unavailable connectivity or provider access when cloud inference is required.
-- Do not hardcode credentials or use unofficial ChatGPT authentication mechanisms. A user-supplied API key is the first provider proof; official Sign in with ChatGPT is secondary and remains unverified on Android. Neither is yet an approved production credential design.
+- Do not hardcode credentials or use unofficial ChatGPT authentication mechanisms. The distributed-app direction is a small backend that holds the provider key. Public backend authentication and abuse controls remain unresolved.
 - Use fictional data in tests, examples, and public screenshots. Never commit a real resume or personal career profile.
 - Avoid silently losing in-progress user input when an operation fails or the app is interrupted. The exact persistence policy needs design and testing.
 - Accessibility, lifecycle behavior, errors, performance, and secure local handling are quality requirements to specify in more detail during architecture and testing.
@@ -57,6 +57,6 @@ Saved-resume browsing and reopening, post-onboarding profile editing and re-inde
 3. **Verification:** Does every extracted category need an explicit reviewed state before the profile can be saved, including empty categories? This draft assumes yes.
 4. **Review editing:** Should the first slice allow direct editing of resume text or editing structured sections? The HTML page suggests text editing; neither behavior is finalized.
 5. **Saving and PDF:** Should save and export be separate actions? This draft treats them as separate capabilities, with explicit save before or alongside export; the rough screen currently combines the buttons.
-6. **AI credential:** Can a user-supplied API key be acceptable only for a personal proof of concept, or should a distributed app require an official delegated sign-in, local inference, or a justified backend? [OpenAI advises against deploying keys in mobile clients](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
+6. **Backend access:** What authentication and abuse controls are appropriate before any public deployment? A static token embedded in the APK is not sufficient.
 
 Stage 4 can investigate these choices through focused proofs of concept. Final behavior should be agreed before implementation.

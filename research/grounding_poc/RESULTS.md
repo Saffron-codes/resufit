@@ -49,3 +49,31 @@ draft. A miss leaves an unsupported draft clear. OK means agreement with the lab
 Containment ignores headline and summary wording. Anchor presence cannot tell which
 event a year describes, which outcome a percentage measures, or whether a tool caused
 an outcome. Keep human review and seek independent labels before changing warnings.
+
+## Headline and summary stress cases
+
+An [additional fixture](headline_summary.json) isolates headline and summary
+claims while retaining one supported highlight. It contains 3 supported and 8
+unsupported fictional drafts with valid source IDs. The existing comparators
+were run unchanged; no provider request or model generation was involved.
+
+| Check | Unsupported drafts rejected | Supported drafts accepted |
+| --- | ---: | ---: |
+| Backend structure and source IDs | 0/8 | 3/3 |
+| Strict highlight-only containment | 0/8 | 3/3 |
+| Experimental number, skill, and seniority warnings | 3/8 | 3/3 |
+
+The warnings found an invented seniority rank in the headline, a summary whose
+Python skill was absent from its cited record, and a changed percentage. They
+missed a valid but wrong headline citation, an invented role, unsupported
+roadmap ownership, a causal link assembled from separate records, and a start
+year confused with an end year. A supported paraphrase and a supported summary
+drawing on two records remained clear. The highlight-only rule accepted every
+case because the unchanged highlight was supported; it says nothing about the
+headline or summary.
+
+These hand-authored labels characterize failure modes, not detection rates on
+real drafts. Retain explicit source review for every claim. Do not use the
+warning rule to automatically approve or reject content. Independent labels,
+more paraphrases, and actual provider outputs are still needed before choosing
+a grounding approach.

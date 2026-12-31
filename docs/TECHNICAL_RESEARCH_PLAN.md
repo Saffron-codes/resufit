@@ -115,3 +115,7 @@ also passed on a Samsung Android 17 (API 37) phone. The fictional backend,
 citations, editing and reapproval, export gating and cancellation, local PDF
 import and offline export, backend retry, and image-only import error were
 verified there. See the [phone evidence and remaining limits](evidence/stage4-phone/README.md).
+
+**Next work:** Follow the [Codex Cloud handoff](CODEX_CLOUD_HANDOFF.md) to close
+remaining Stage 4 checks, then present technology choices for Stage 5 before
+moving into data modeling and architecture.

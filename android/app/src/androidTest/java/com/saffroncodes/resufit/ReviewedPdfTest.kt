@@ -1,6 +1,7 @@
 package com.saffroncodes.resufit
 
 import android.graphics.pdf.PdfRenderer
+import android.net.Uri
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import org.junit.Assume.assumeTrue
@@ -11,6 +12,7 @@ import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -87,5 +89,21 @@ class ReviewedPdfTest {
         val result = runCatching { ReviewedPdf.write(oversized, output) }
         assertTrue(result.exceptionOrNull() is IllegalArgumentException)
         assertEquals(0, output.size())
+    }
+
+    @Test
+    fun unavailableDocumentProviderKeepsApprovedReviewForRetry() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val review = DraftReview.start(draft, FictionalFixture.request.records)
+            .approve(0).approve(1)
+        val model = DraftViewModel()
+        model.update(review)
+        model.save(context.contentResolver, Uri.parse("content://com.saffroncodes.resufit.absent/document/1"))
+        repeat(50) {
+            if (!model.state.value.loading) return@repeat
+            Thread.sleep(50)
+        }
+        assertEquals("Could not write the PDF. Choose a writable destination and retry.", model.state.value.error)
+        assertNotNull(model.state.value.review?.finished())
     }
 }

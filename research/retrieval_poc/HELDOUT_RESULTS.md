@@ -39,3 +39,13 @@ At top 2, the lexical method still finds 11/13 labeled records with 4 extra sele
 ## Decision limit
 
 No semantic or hybrid row is reported because the available on-device vector export contains IDs for the original corpus only. Reusing it would not evaluate these jobs and records. The existing MediaPipe proof also exposes only same-head embeddings, not its intended query/document heads. A matching new vector run and a more independent labeled corpus are required before comparing semantic or hybrid ranking or choosing a production retriever. The false positive on K08 shows that lexical abstention needs a stronger unsupported-skill rule; these measurements alone do not define it.
+
+**31 December follow-up:** The five host tests and the held-out lexical baseline
+passed again with the counts above. The isolated Android proof built offline
+with the 24-record/10-job fictional corpus and the already cached model, but
+two existing emulator AVDs exited during boot (code 139), before the app could
+generate vectors. No held-out semantic or hybrid score was produced. Even a
+successful run of this APK would measure same-head similarity only: its
+MediaPipe task exposes `response_encoding` for both records and queries, not
+the model's intended query/document head pair. A true dual-head comparison
+needs a separately evaluated inference path; it is not implied by this build.

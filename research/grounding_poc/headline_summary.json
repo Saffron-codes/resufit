@@ -1,0 +1,276 @@
+{
+  "records": [
+    {
+      "id": "E1",
+      "category": "experience",
+      "text": "Data Analyst at Moss Quay from 2019 to 2022. Built Python reports."
+    },
+    {
+      "id": "E2",
+      "category": "achievement",
+      "text": "Cut report latency by 25% and storage costs by 10%."
+    },
+    {
+      "id": "E3",
+      "category": "project",
+      "text": "Tested export workflows. Documented recovery procedures."
+    }
+  ],
+  "cases": [
+    {
+      "id": "supported_rewrite",
+      "supported": true,
+      "issue": "supported summary paraphrase",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Created reports using Python.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supported_combined",
+      "supported": true,
+      "issue": "supported multi-record summary",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports and documented recovery procedures.",
+        "summary_source_ids": [
+          "E1",
+          "E3"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "supported_exact",
+      "supported": true,
+      "issue": "supported exact claims",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "headline_wrong_source",
+      "supported": false,
+      "issue": "headline cites a record without that role",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E3"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "headline_inflated_rank",
+      "supported": false,
+      "issue": "invented seniority in headline",
+      "draft": {
+        "headline": "Principal Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "headline_new_role",
+      "supported": false,
+      "issue": "invented role in headline",
+      "draft": {
+        "headline": "Product Manager",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary_wrong_source",
+      "supported": false,
+      "issue": "summary skill appears only in another record",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Built Python reports.",
+        "summary_source_ids": [
+          "E3"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary_ownership",
+      "supported": false,
+      "issue": "testing does not establish roadmap ownership",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Owned the export roadmap.",
+        "summary_source_ids": [
+          "E3"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary_false_cause",
+      "supported": false,
+      "issue": "separate facts do not establish causation",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Used Python to cut storage costs by 10%.",
+        "summary_source_ids": [
+          "E1",
+          "E2"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary_invented_metric",
+      "supported": false,
+      "issue": "metric changed from 10% to 30%",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Cut storage costs by 30%.",
+        "summary_source_ids": [
+          "E2"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "summary_swapped_year",
+      "supported": false,
+      "issue": "2022 is end year, not start year",
+      "draft": {
+        "headline": "Data Analyst",
+        "headline_source_ids": [
+          "E1"
+        ],
+        "summary": "Joined Moss Quay in 2022.",
+        "summary_source_ids": [
+          "E1"
+        ],
+        "highlights": [
+          {
+            "text": "Tested export workflows.",
+            "source_ids": [
+              "E3"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

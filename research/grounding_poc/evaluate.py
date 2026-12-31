@@ -64,6 +64,6 @@ def evaluate(data: dict) -> dict:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fixture", choices=("cases.json", "evaluation.json"), default="cases.json")
+    parser.add_argument("--fixture", choices=("cases.json", "evaluation.json", "headline_summary.json"), default="cases.json")
     fixture = HERE / parser.parse_args().fixture
     print(json.dumps(evaluate(json.loads(fixture.read_text())), indent=2))

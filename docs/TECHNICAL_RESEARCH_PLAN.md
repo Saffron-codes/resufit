@@ -65,3 +65,41 @@ The LaTeX experiment was discontinued. Render the reviewed structured draft to P
 5. Keep the backend stateless and local-first data on Android. Before public deployment, design authentication, HTTPS, abuse controls, and spending limits; the local development server is not a production deployment.
 
 The [open behavior choices](FUNCTIONAL_REQUIREMENTS.md#open-behavior-choices) can be resolved as evidence arrives. No credentials or personal resumes are needed for ingestion, retrieval, grounding, or native PDF experiments.
+
+## Android review and export follow-up
+
+The debug main screen now offers two separate fictional paths into the same in-memory
+review. Generate uses the fixed F1/F2 request above. On Android 15 (API 35) or
+newer, Open local PDF reads embedded text through the system picker and platform
+PDF renderer. Imported lines never enter the backend request. No storage permission,
+provider key, additional library or remote profile store is needed.
+
+For the local path, select a trusted, single-column fictional PDF with selectable
+text. The provider must supply a seekable, known-size file up to 4 MiB. Use 1–4
+pages, each with readable text, and 2–20 nonblank lines total, up to 1,000
+characters per line. The first line becomes the headline, the second becomes
+the summary and the rest become highlights. For example, use these three lines.
+
+```text
+Fictional mobile developer
+Built a transit app at Example Studio.
+Tested accessible ticket screens.
+```
+
+This positional mapping can misinterpret wrapped lines, columns, headers and
+footers. Check against the original. There is no OCR, semantic field extraction,
+profile persistence or retrieval over imported records. Review survives rotation
+via ViewModel but is lost on process death. The Android proof uses explicit human
+checks. The host prototype's anchor warnings are separate.
+
+### Device validation checklist (pending)
+
+1. From android/ run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:connectedDebugAndroidTest` with an API 35+ device and the project's SDK. Inspect the merged release manifest for internet permission and cleartext configuration.
+2. Run the fictional server as above and generate. Check F1/F2 evidence, rotate, edit text, change sources, remove a highlight and verify export requires approval of all remaining claims. Change an approved claim and verify it needs approval again.
+3. Export through Create Document. Cancel once, retry, inspect the PDF for edited text, absence of source IDs and removed highlights, and page boundaries. A write error should keep the review available. The writer buffers up to eight pages and rejects single blocks taller than one page.
+4. Discard, stop the server and open the fictional text PDF. Check P1–P3, revise and export offline. Try an image-only PDF and verify recovery. On older devices check that generation and export remain available without import.
+
+Host verification used Kotlin 2.2.10 and JUnit directly (16 tests), the local
+fictional FastAPI server with the Kotlin HTTP client and edit/reapproval flow,
+and 39 Python tests. The environment lacked an Android SDK. These checks do
+not verify compilation of the Android UI, document providers or PDF rendering.

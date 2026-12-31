@@ -109,3 +109,9 @@ instrumentation tests, release-manifest check, and fictional import/export
 checks in this list have now been run. See the [device evidence and remaining
 limits](evidence/stage4-device/README.md). The earlier host-only paragraph above
 describes the state before this device run.
+
+**Physical-phone follow-up:** The debug app and all five instrumentation tests
+also passed on a Samsung Android 17 (API 37) phone. The fictional backend,
+citations, editing and reapproval, export gating and cancellation, local PDF
+import and offline export, backend retry, and image-only import error were
+verified there. See the [phone evidence and remaining limits](evidence/stage4-phone/README.md).

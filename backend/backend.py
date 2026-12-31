@@ -101,9 +101,15 @@ def extract_output(response: object, valid_ids: set[str]) -> dict:
     if not isinstance(response, dict) or response.get("status") != "completed":
         raise RequestError(502, "AI provider did not complete the draft.")
     parts = []
-    for item in response.get("output", []):
+    output = response.get("output")
+    if not isinstance(output, list):
+        raise RequestError(502, "AI provider returned an unreadable draft.")
+    for item in output:
         if isinstance(item, dict) and item.get("type") == "message":
-            for content in item.get("content", []):
+            contents = item.get("content")
+            if not isinstance(contents, list):
+                raise RequestError(502, "AI provider returned an unreadable draft.")
+            for content in contents:
                 if isinstance(content, dict) and content.get("type") == "output_text":
                     parts.append(content.get("text", ""))
     try:
@@ -113,7 +119,7 @@ def extract_output(response: object, valid_ids: set[str]) -> dict:
     if not isinstance(draft, dict) or set(draft) != {
             "headline", "headline_source_ids", "summary", "summary_source_ids", "highlights"}:
         raise RequestError(502, "AI provider returned an invalid draft.")
-    if any(not isinstance(draft[k], str) or len(draft[k]) > 2_000 for k in ("headline", "summary")):
+    if any(not isinstance(draft[k], str) or not draft[k].strip() or len(draft[k]) > 2_000 for k in ("headline", "summary")):
         raise RequestError(502, "AI provider returned an invalid draft.")
     for field in ("headline_source_ids", "summary_source_ids"):
         ids = draft[field]
@@ -125,7 +131,7 @@ def extract_output(response: object, valid_ids: set[str]) -> dict:
         raise RequestError(502, "AI provider returned invalid highlights.")
     for item in highlights:
         if (not isinstance(item, dict) or set(item) != {"text", "source_ids"}
-                or not isinstance(item["text"], str) or not 1 <= len(item["text"]) <= 1_000
+                or not isinstance(item["text"], str) or not item["text"].strip() or len(item["text"]) > 1_000
                 or not isinstance(item["source_ids"], list) or not item["source_ids"]
                 or any(not isinstance(i, str) or i not in valid_ids for i in item["source_ids"])):
             raise RequestError(502, "AI provider returned an unsupported source reference.")

@@ -3,6 +3,7 @@ package com.saffroncodes.resufit
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import kotlinx.coroutines.runBlocking
 import java.io.ByteArrayOutputStream
@@ -39,6 +40,29 @@ class DraftClientTest {
     @Test(expected = MalformedDraftException::class)
     fun malformedResponseIsRejected() {
         DraftJson.response("not json", setOf("F1"))
+    }
+
+    @Test fun blankClaimsAreRejected() {
+        val valid = """{"headline":"Title","headline_source_ids":["F1"],"summary":"Summary","summary_source_ids":["F1"],"highlights":[{"text":"Claim","source_ids":["F1"]}]}"""
+        for (text in listOf("Title", "Summary", "Claim")) {
+            assertThrows(MalformedDraftException::class.java) {
+                DraftJson.response(valid.replace(text, "  "), setOf("F1"))
+            }
+        }
+    }
+
+    @Test(expected = ProviderDraftException::class)
+    fun providerDraftFailureIsDistinctFromConnectionFailure() {
+        val connection = object : HttpURLConnection(URL("http://127.0.0.1:8765/")) {
+            override fun connect() = Unit
+            override fun disconnect() = Unit
+            override fun usingProxy() = false
+            override fun getOutputStream() = ByteArrayOutputStream()
+            override fun getResponseCode() = 502
+        }
+        runBlocking {
+            HttpDraftService("http://127.0.0.1:8765/") { connection }.generate(FictionalFixture.request)
+        }
     }
 
     @Test fun timeoutsAndErrorsHaveSafeDisplayText() {

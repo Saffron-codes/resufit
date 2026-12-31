@@ -54,7 +54,9 @@ internal object DraftJson {
             if (root.get("headline") !is String || root.get("summary") !is String) throw MalformedDraftException()
             val headline = root.getString("headline")
             val summary = root.getString("summary")
-            if (headline.length > 2_000 || summary.length > 2_000) throw MalformedDraftException()
+            if (headline.isBlank() || summary.isBlank() || headline.length > 2_000 || summary.length > 2_000) {
+                throw MalformedDraftException()
+            }
             val headlineIds = sourceIds(root.getJSONArray("headline_source_ids"), allowedIds)
             val summaryIds = sourceIds(root.getJSONArray("summary_source_ids"), allowedIds)
             val array = root.getJSONArray("highlights")
@@ -64,7 +66,7 @@ internal object DraftJson {
                 if (item.length() != 2 || !item.has("text") || !item.has("source_ids")) throw MalformedDraftException()
                 if (item.get("text") !is String) throw MalformedDraftException()
                 val text = item.getString("text")
-                if (text.isEmpty() || text.length > 1_000) throw MalformedDraftException()
+                if (text.isBlank() || text.length > 1_000) throw MalformedDraftException()
                 Highlight(text, sourceIds(item.getJSONArray("source_ids"), allowedIds))
             }
             return ResumeDraft(headline, headlineIds, summary, summaryIds, highlights)
@@ -83,6 +85,7 @@ internal object DraftJson {
 }
 
 internal class MalformedDraftException : IOException()
+internal class ProviderDraftException : IOException()
 internal class BackendUnavailableException : IOException()
 
 internal interface DraftService {
@@ -106,7 +109,11 @@ internal class HttpDraftService(
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
             connection.setRequestProperty("Accept", "application/json")
             connection.outputStream.use { it.write(DraftJson.request(request).toByteArray(Charsets.UTF_8)) }
-            if (connection.responseCode != 200) throw BackendUnavailableException()
+            when (connection.responseCode) {
+                200 -> Unit
+                502 -> throw ProviderDraftException()
+                else -> throw BackendUnavailableException()
+            }
             val bytes = connection.inputStream.use { input ->
                 val output = ByteArrayOutputStream()
                 val buffer = ByteArray(8192)
@@ -128,6 +135,7 @@ internal class HttpDraftService(
 
 internal fun failureMessage(error: Throwable): String = when (error) {
     is MalformedDraftException -> "The backend returned an unreadable draft. Check the backend and retry."
+    is ProviderDraftException -> "The provider could not supply a usable draft. Please retry."
     is SocketTimeoutException -> "The request timed out. Check the backend and retry."
     else -> "The draft could not be generated. Check the backend and retry."
 }

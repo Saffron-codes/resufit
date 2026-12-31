@@ -112,6 +112,35 @@ class BackendTests(unittest.TestCase):
             self.assertEqual(json.loads(observed[0][0]["input"][0]["content"]), FICTIONAL)
             self.assertEqual(observed[0][1], "fictional-test-key")
 
+    def test_blank_claims_are_rejected(self):
+        for blank in ("", " \t\n"):
+            for change in ({"headline": blank}, {"summary": blank},
+                           {"highlights": [{"text": blank, "source_ids": ["R1"]}]}):
+                with self.subTest(change=change), self.assertRaises(RequestError) as error:
+                    extract_output(provider_response({**DRAFT, **change}), {"R1"})
+                self.assertEqual(error.exception.status, 502)
+
+    def test_malformed_provider_envelopes_then_success_over_http(self):
+        replies = iter([
+            {"status": "completed", "output": None},
+            {"status": "completed", "output": [{"type": "message", "content": 42}]},
+            provider_response(),
+        ])
+        app = backend.create_app(provider=lambda payload, key: next(replies))
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "fictional-test-key", "OPENAI_MODEL": "example-model"}):
+            with live_server(app) as base_url:
+                request = Request(f"{base_url}/v1/resumes/draft", json.dumps(FICTIONAL).encode(),
+                                  {"Content-Type": "application/json"}, method="POST")
+                for _ in range(2):
+                    with self.assertRaises(HTTPError) as error:
+                        urlopen(request, timeout=5)
+                    with error.exception as response:
+                        self.assertEqual(response.code, 502)
+                        self.assertEqual(response.headers["Cache-Control"], "no-store")
+                        self.assertEqual(json.load(response), {"error": "AI provider returned an unreadable draft."})
+                with urlopen(request, timeout=5) as response:
+                    self.assertEqual(json.load(response), DRAFT)
+
     def test_http_errors_are_sanitized(self):
         with live_server(backend.create_app()) as base_url:
             invalid = Request(f"{base_url}/v1/resumes/draft", b"not-json",

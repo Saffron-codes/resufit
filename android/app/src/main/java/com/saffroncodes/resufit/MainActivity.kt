@@ -32,6 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import com.saffroncodes.resufit.ui.theme.ResuFitTheme
@@ -112,10 +114,17 @@ internal fun DraftScreen(state: DraftUiState, model: DraftViewModel, modifier: M
                     if (cited || choosing) {
                         Row {
                             if (choosing) {
-                                Checkbox(checked = cited, enabled = !state.loading, onCheckedChange = { add ->
-                                    val ids = if (add) claim.sourceIds + record.id else claim.sourceIds - record.id
-                                    model.update(review.edit(index, claim.text, ids))
-                                })
+                                Checkbox(
+                                    checked = cited,
+                                    enabled = !state.loading,
+                                    modifier = Modifier.semantics {
+                                        contentDescription = "Source ${record.id}: ${record.text} for $label"
+                                    },
+                                    onCheckedChange = { add ->
+                                        val ids = if (add) claim.sourceIds + record.id else claim.sourceIds - record.id
+                                        model.update(review.edit(index, claim.text, ids))
+                                    }
+                                )
                             }
                             Text("${record.id} · ${record.text}", style = MaterialTheme.typography.bodyMedium)
                         }

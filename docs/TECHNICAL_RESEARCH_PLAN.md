@@ -92,7 +92,7 @@ profile persistence or retrieval over imported records. Review survives rotation
 via ViewModel but is lost on process death. The Android proof uses explicit human
 checks. The host prototype's anchor warnings are separate.
 
-### Device validation checklist (pending)
+### Device validation checklist
 
 1. From android/ run `./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease :app:connectedDebugAndroidTest` with an API 35+ device and the project's SDK. Inspect the merged release manifest for internet permission and cleartext configuration.
 2. Run the fictional server as above and generate. Check F1/F2 evidence, rotate, edit text, change sources, remove a highlight and verify export requires approval of all remaining claims. Change an approved claim and verify it needs approval again.
@@ -103,3 +103,9 @@ Host verification used Kotlin 2.2.10 and JUnit directly (16 tests), the local
 fictional FastAPI server with the Kotlin HTTP client and edit/reapproval flow,
 and 39 Python tests. The environment lacked an Android SDK. These checks do
 not verify compilation of the Android UI, document providers or PDF rendering.
+
+**31 December 2026 follow-up:** The Android build, API 35 emulator workflow,
+instrumentation tests, release-manifest check, and fictional import/export
+checks in this list have now been run. See the [device evidence and remaining
+limits](evidence/stage4-device/README.md). The earlier host-only paragraph above
+describes the state before this device run.

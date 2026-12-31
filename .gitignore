@@ -9,6 +9,7 @@
 /android/.idea/assetWizardSettings.xml
 .DS_Store
 /android/build
+/android/.kotlin/
 /captures
 .externalNativeBuild
 .cxx

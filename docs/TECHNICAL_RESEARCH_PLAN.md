@@ -54,6 +54,8 @@ The LaTeX experiment was discontinued. Render the reviewed structured draft to P
 
 **First offline check:** The [fictional grounding sanity check](../research/grounding_poc/RESULTS.md) exercised the backend's actual source-ID validator on 11 labeled drafts. It rejected only the unknown ID among eight unsupported drafts. Strict cited-highlight text containment rejected six of eight unsupported drafts but accepted an unsupported headline and summary and rejected two supported rewrites. Experimental number, skill, and seniority warnings flagged seven of eight unsupported drafts but also warned on a supported wording variant. These authored examples expose validation gaps; they are not model accuracy evidence or a production rule. The revised response now cites headline and summary records too, so warning evidence is scoped to the cited records. Broader independent labels remain a research need.
 
+**Offline review follow-up:** The [interactive fictional review](../research/review_poc/README.md) connects lexical retrieval, backend payload and citation checks, a deterministic draft, and human edits with renewed approval. An optional exact-skill filter reduced selections outside the labels from 10 to 5 on the second corpus while retaining 11/13 relevant pairs. It did not improve the original corpus. Android review and the handoff to native PDF remain untested.
+
 ## Order and exit criteria
 
 1. Complete a fictional end-to-end AI request through `backend/` and `android/`. Keep the provider key server-side.
